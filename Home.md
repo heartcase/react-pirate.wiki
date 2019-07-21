@@ -10,3 +10,19 @@
 > 如果容器B改变或者移除, 相应的容器A中的代码也要修改  
 > 在`react-redux`中, 一般使用`connect`方法将`mapStateToProps`和`mapDispatchToProps`绑定给组件
 > 本项目采取类似的方法, 但是遵循避免HOC的原则而使用自己写的`useConnect`hooks
+
+## 异步状态  
+> TBD  
+
+## 容器  
+> 一个容器包含常量定义`constant`,`action creators`, `reducer`, `saga`, `selector`和视图渲染几部分组成  
+> 其中`action creators`可以打包成dispatch方法, `selector`是`store.state`的方法  
+> 这两样通过自写的`useConnect hooks`实现了和`react-redux`中`connect`相同的功能
+```JavaScript
+const Container = props => {
+  const key = 'page'
+  useInjectReducer({ key, reducer })
+  useInjectSaga({ key, saga })
+  return <Component {...useConnect({ key, selectors, actions })} {...props} />
+}
+```
