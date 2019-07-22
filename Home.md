@@ -11,8 +11,12 @@
 > 在`react-redux`中, 一般使用`connect`方法将`mapStateToProps`和`mapDispatchToProps`绑定给组件
 > 本项目采取类似的方法, 但是遵循避免HOC的原则而使用自己写的`useConnect`hooks
 
-## 异步状态  
-> TBD  
+## 异步动作  
+> 通过`redux-saga`对`redux`实现了异步动作的支持.  
+> `saga`类似一个线程,它可以fork, 可以阻塞并等待一个动作,  
+> 它可以执行基于`Promise`的异步操作, 它也可以`dispatch`一个动作, 这些都被称作`effect`  
+> 在本项目中`saga`定义在各个容器下, 动态分别加载.  
+> 为了避免重复加载, 可以使用`cancel`将正在运行的`task`终止  
 
 ## 容器  
 > 一个容器包含常量定义`constant`,`action creators`, `reducer`, `saga`, `selector`和视图渲染几部分组成  
